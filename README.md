@@ -30,36 +30,12 @@ Every check is logged and compared with real prices at its horizon. The `grade`
 and `score` fields remain for older clients; they do not measure how good a
 trade is, so do not act on them or show them.
 
-### `log_trade` / `close_trade` / `get_journal` — the trade journal (Pro)
-Your agent says "in at 64,635" and the journal does the rest. `log_trade`
-snapshots full entry conditions automatically (flags and regime, the same
-read as `check_trade`), and `close_trade` resolves the outcome from real
-candles: return %, R multiple vs your initial stop, MAE/MFE (worst drawdown /
-best unrealized gain while open), and whether your stop or target level
-actually traded — wick-accurate. `get_journal` returns open positions with
-live unrealized PnL, closed history, and your own statistics. They are also
-split by the older entry `grade`; that is a record of your trades, not a sign
-of which entries are good.
-
-Historical backfill: pass `opened_at` / `closed_at` (epoch seconds) to import
-past trades. Backfilled entries carry the read of **your own `check_trade`
-nearest the fill**, the one you actually got at the time, never redone on
-today's tape; with no matched check that field stays empty. A 5-minute watchdog flags open trades whose
-stop or target level trades. The journal is private to your account.
-
-`amend_trade` edits an open trade — trail your stop, adjust the target, fix
-size or thesis. Moving a stop changes only what the watchdog monitors:
-realized **R is always measured against your initial stop**, so trailing to
-breakeven can never inflate it. `void_trade` soft-deletes a mis-logged entry
-(wrong asset, duplicate) — removed from your stats, retained and recoverable,
-never silently gone.
-
 ### `get_price` / `get_prices` — canonical price (free)
 THE live exchange mid every other tool's spot should agree with. If any
 payload's embedded price disagrees materially with `get_price`, that payload
 is stale — discount it. Built so your agent never has to trust a stale anchor.
 
-### Everything else (53 tools total)
+### Everything else (48 tools total)
 Typed signals with per-type win rates (failures included), own DEX liquidation
 maps, support/resistance levels, market regime, macro bias, economic calendar,
 options analytics with positioning coverage grades, cross-asset flows, market
@@ -70,10 +46,9 @@ analogs, mindshare, trade plans, and more —
 
 | | Free (any key) | Pro ($39.99/mo) |
 |---|---|---|
-| Tools | 21 (incl. `check_trade`) | all 53 |
+| Tools | 21 (incl. `check_trade`) | all 48 |
 | `check_trade` | 3/day | unlimited |
 | Signals | 15-min delayed | real-time |
-| Trade journal | — | included |
 | Rate limit | 60/min | 600/min |
 
 Free tools: `check_trade`, `get_long_short`, `get_levels`, `get_price`,

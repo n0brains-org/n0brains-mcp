@@ -10,7 +10,7 @@ license: MIT
 
 # n0brains market data
 
-Connect the MCP server `https://api.n0brains.com/mcp/` (sign in when asked, or send a key in the `X-API-Key` header). A free key covers 21 of 53 tools: https://n0brains.com/signup/. No key is needed to read the tool list.
+Connect the MCP server `https://api.n0brains.com/mcp/` (sign in when asked, or send a key in the `X-API-Key` header). A free key covers 21 of 48 tools: https://n0brains.com/signup/. No key is needed to read the tool list.
 
 ## Which tool for which question
 
