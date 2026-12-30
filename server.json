@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "Optional when you sign in with OAuth. Free key at https://n0brains.com/signup: 21 of 53 tools, including check_trade. Pro opens all 53.",
+          "description": "Optional when you sign in with OAuth. Free key at https://n0brains.com/signup: 21 of 48 tools, including check_trade. Pro opens all 48.",
           "isRequired": false,
           "isSecret": true
         }
