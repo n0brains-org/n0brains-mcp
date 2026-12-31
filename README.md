@@ -100,8 +100,8 @@ It holds the address, a short skill that tells your agent which tool answers whi
 
 | Client | Command |
 |---|---|
-| Claude Code | `/plugin marketplace add sbynode-ux/n0brains-mcp`, then `/plugin install n0brains@n0brains` |
-| Gemini CLI | `gemini extensions install https://github.com/sbynode-ux/n0brains-mcp` |
+| Claude Code | `/plugin marketplace add n0brains-org/n0brains-mcp`, then `/plugin install n0brains@n0brains` |
+| Gemini CLI | `gemini extensions install https://github.com/n0brains-org/n0brains-mcp` |
 
 Manifests for Antigravity, Kiro and other Agent Plugins readers (`plugin.json`) and for Cursor (`.cursor-plugin/`) are in the
 repository too.
